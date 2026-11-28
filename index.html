@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REX AI</title>
+<style>
+body{background:#080808;color:white;font-family:Arial;margin:0}
+header{text-align:center;padding:25px;border-bottom:1px solid red}
+h1{color:#ff2020}
+main{padding:20px}
+.card{background:#191919;padding:20px;margin:12px 0;border-radius:12px}
+button{background:#ff2020;color:white;border:0;padding:12px;border-radius:8px}
+input{background:#222;color:white;padding:12px;border:1px solid #555;border-radius:8px;width:65%}
+#chat{display:none}
+.msg{background:#292929;padding:12px;margin:10px 0;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+<h1>🦖 REX AI</h1>
+Your Imagination. Our Intelligence.
+</header>
+
+<main id="home">
+<h2>Welcome to REX AI</h2>
+<div class="card">🤖 REX CHAT <button onclick="openChat()">OPEN</button></div>
+<div class="card">🎬 REX VIDEO <button onclick="alert('Coming soon!')">OPEN</button></div>
+<div class="card">🖼️ REX IMAGE <button onclick="alert('Coming soon!')">OPEN</button></div>
+<div class="card">🎙️ REX VOICE <button onclick="alert('Coming soon!')">OPEN</button></div>
+</main>
+
+<main id="chat">
+<button onclick="goHome()">HOME</button>
+<h2>REX CHAT</h2>
+<div id="messages">
+<div class="msg">Hello! I'm REX AI 🦖</div>
+</div>
+<input id="question" placeholder="Message REX AI">
+<button onclick="send()">SEND</button>
+</main>
+
+<script>
+function openChat(){
+home.style.display="none";
+chat.style.display="block";
+}
+function goHome(){
+chat.style.display="none";
+home.style.display="block";
+}
+function send(){
+let q=question.value.trim();
+if(!q)return;
+messages.innerHTML+="<div class='msg'>You: "+q.replace(/</g,"&lt;")+"</div>";
+messages.innerHTML+="<div class='msg'>REX: My AI brain is coming soon! 🦖</div>";
+question.value="";
+}
+</script>
+</body>
+</html>
